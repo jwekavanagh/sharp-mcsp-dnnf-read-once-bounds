@@ -24,4 +24,9 @@ preferred-citation:
     - family-names: Kavanagh
       given-names: James W. E.
   year: 2026
-  url: "https://github.com/jwekavanagh/sharp-mcsp-dnnf-read-once-bounds/releases/tag/v1.1.0"
+  date-released: "2026-12-30"
+  publisher:
+    name: alphaXiv
+  notes: "alphaXiv preprint"
+  url: "https://www.alphaxiv.org/abs/2612.exact-mcsp-dnnf-branching-programs"
+  doi: "10.83249/1ejs-bv02"

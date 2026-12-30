@@ -2,6 +2,8 @@
 
 James W. E. Kavanagh · 30 December 2026 · preprint and verification package 1.1.0
 
+[alphaXiv preprint](https://www.alphaxiv.org/abs/2612.exact-mcsp-dnnf-branching-programs) · [DOI: 10.83249/1ejs-bv02](https://doi.org/10.83249/1ejs-bv02) · [Citation](#citation)
+
 [Paper](Readers.pdf) · [TeX](Readers.tex) · [References](references.tex) · [Audit](AUDIT.md)
 
 ## Result
@@ -77,15 +79,17 @@ To typeset a separate copy, copy Readers.tex and references.tex into a working d
 
 ## Citation
 
-Cite the manuscript and software separately. CITATION.cff supplies both records. Include the archive digest when identifying the exact copy.
+Cite the preprint for the mathematical results. Cite the verification software separately using [CITATION.cff](CITATION.cff). Include the archive digest when identifying the exact copy.
 
 ```bibtex
 @misc{kavanagh2026readers,
   author = {Kavanagh, James W. E.},
   title = {{Sharp Size Bounds for Exact MCSP in DNNF and Read-Once Nondeterministic Branching Programs}},
   year = {2026},
-  note = {Preprint, version 1.1.0},
-  url = {https://github.com/jwekavanagh/sharp-mcsp-dnnf-read-once-bounds/releases/tag/v1.1.0}
+  publisher = {alphaXiv},
+  note = {Preprint},
+  doi = {10.83249/1ejs-bv02},
+  url = {https://www.alphaxiv.org/abs/2612.exact-mcsp-dnnf-branching-programs}
 }
 @software{kavanagh2026readerslean,
   author = {Kavanagh, James W. E.},
