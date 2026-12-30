@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and identify the verification package by its archive checksum."
+type: software
+version: "1.1.0"
+license: Apache-2.0
+title: "Lean verification for Sharp Size Bounds for Exact MCSP in DNNF and Read-Once Nondeterministic Branching Programs"
+authors:
+  - family-names: Kavanagh
+    given-names: James W. E.
+keywords:
+  - minimum circuit size problem
+  - knowledge compilation
+  - branching programs
+  - Lean 4
+repository-code: "https://github.com/jwekavanagh/sharp-mcsp-dnnf-read-once-bounds"
+url: "https://github.com/jwekavanagh/sharp-mcsp-dnnf-read-once-bounds/releases/tag/v1.1.0"
+preferred-citation:
+  type: generic
+  status: preprint
+  license: CC-BY-4.0
+  version: "1.1.0"
+  title: "Sharp Size Bounds for Exact MCSP in DNNF and Read-Once Nondeterministic Branching Programs"
+  authors:
+    - family-names: Kavanagh
+      given-names: James W. E.
+  year: 2026
+  url: "https://github.com/jwekavanagh/sharp-mcsp-dnnf-read-once-bounds/releases/tag/v1.1.0"

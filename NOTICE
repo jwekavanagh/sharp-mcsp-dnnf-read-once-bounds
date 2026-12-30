@@ -1,0 +1,33 @@
+Sharp Size Bounds for Exact MCSP in DNNF and Read-Once Nondeterministic Branching Programs
+Copyright 2026 James W. E. Kavanagh
+
+This verification package includes components from the following works by
+James W. E. Kavanagh, copyright 2026.
+
+Randomized Circuit Lower Bounds for Dense MCSP
+https://github.com/jwekavanagh/randomized-mcsp-circuit-lower-bounds
+
+Circuit Treewidth Lower Bounds for Recognizing Low-Complexity Boolean Functions
+https://github.com/jwekavanagh/circuit-treewidth-lower-bounds
+
+B2, DiagramCount and LookupBank are reused. The build configuration,
+integrity checker, dependency setup, replay and closure audit are based on
+the latter package. The replay inventory, audit imports, module count
+and reference data have been adapted to this proof. The scripts also
+support Linux replay.
+
+Version 1.1.0 adapts the separately supplied LinearRange.lean supplement
+to version 1.0.0, copyright 2026 James W. E. Kavanagh, Apache-2.0.
+ExactReader now shares the transfer from a count across both ranges.
+SharpReader and ReaderAsymptotic share the finite and real estimates
+and include the half-arity range and predecessor specialization.
+
+The Lean sources, scripts, configuration, verification data and supporting
+documentation are licensed under the Apache License, Version 2.0.
+See LICENSE. Third-party dependencies retain their own terms.
+
+Readers.pdf, Readers.tex and references.tex are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Attribute the work to James W. E. Kavanagh, identify the title and
+version, link to the license and indicate changes.

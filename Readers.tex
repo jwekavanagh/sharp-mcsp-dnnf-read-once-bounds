@@ -1,0 +1,589 @@
+\documentclass[11pt]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={James W. E. Kavanagh},pdftitle={Sharp Size Bounds for Exact MCSP in DNNF and Read-Once Nondeterministic Branching Programs}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cost}{\mathop{\rm cost}}
+\title{Sharp Size Bounds for Exact MCSP in DNNF and Read-Once Nondeterministic Branching Programs}
+\author{James W. E. Kavanagh}
+\date{\small Preprint \quad 30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much can sharing save over listing the truth tables of small circuits?
+For circuits over all binary Boolean gates, let $W$ be the minimum number
+of nodes recognizing tables of circuit size at most $s$, either in
+decomposable negation normal form or by a syntactic read-once
+nondeterministic branching program. For each model we prove
+$\log_2 W=s\log_2 s+O(s\log\log s)$ uniformly for
+$\ceil{n/2}\le s\le 2^n/n^4$, where $n$ is the arity of the functions in the tables.
+The proof constructs almost orthogonal tables at essentially the full
+description count. A counting argument bounds the number of source
+pairs producing the same accepted table across an entire cover by
+rectangles with varying partitions. Recovering one source identifies the
+partition needed to recover the other. The results are formalized in Lean.
+\end{abstract}
+
+\section{The problem and the result}
+A table of length $D=2^n$ can have a very short description.
+The minimum circuit size problem (MCSP) asks whether such a description
+exists within a specified budget. Fixing the budget gives a Boolean
+function of the $D$ bits alone. One way to represent this function is
+to list every distinct admissible table and test for equality with any
+one of them. Could a representation that decides which bits to read
+as it goes be much smaller?
+
+All logarithms are binary. Let $Y=Y_{n,s}$ consist of the functions
+$x:\{0,1\}^n\to\{0,1\}$ computed with at most $s$ gates. The free wires
+are the $n$ address bits and both constants. A gate applies any one of
+the sixteen Boolean maps of two ordered arguments to two existing
+wires, possibly the same wire. Fanout is free and the output is a wire.
+In particular XOR costs one gate. The recognizing graph sees $x$,
+with one variable for each address. Its structure may depend on $n,s$.
+It must accept precisely $Y$, including every table below the threshold.
+
+We use rooted finite acyclic graphs with arbitrary sharing. Size counts
+all vertices, including leaves and exits. The support of a vertex is the
+set of variables mentioned anywhere below it, including at the vertex.
+\begin{itemize}
+\item A DNNF has constant and literal leaves, binary ORs and binary ANDs.
+At each AND the child supports are disjoint. There is no determinism
+condition on ORs.
+\item A program has Boolean exits, binary guesses (existential choice)
+and binary queries (follow the successor indicated by the bit).
+At a query the bit is absent from both successor supports.
+Thus every directed path is read-once, even before one checks consistency
+with any input. Orders can differ on different paths.
+\end{itemize}
+For the respective minimum sizes write $W_{\rm D}(n,s)$ and
+$W_{\rm P}(n,s)$. We prove the following for each minimum.
+\begin{theorem}\label{main}
+Put $h=\ceil{\log s}$ and $d=\ceil{\log h}$. If $n\ge10$,
+$n\le2s$, $sn^4\le 2^n$ and $d\ge128$, then for either $W$,
+\[
+ sh-(20d+35)s\le \ceil{\log W}\le sh+15s,
+ \qquad |\log W-s\log s|\le(20d+36)s.
+\]
+If $s\ge n+3$, the constants $35,15,36$ can be replaced by
+$30,10,31$, respectively.
+In particular, for every $\varepsilon>0$ there is an $N$ such that for
+all integers $n\ge N$ and all integers $\ceil{n/2}\le s\le 2^n/n^4$,
+simultaneously for both minima,
+\[
+ |\log W-s\log s|\le \varepsilon s\log s.
+\]
+This includes the range through $2^n/n^{40}$.
+\end{theorem}
+In particular, at $s=n-1$ we obtain
+\begin{equation}\label{pred}
+            \log W=n\log n+O(n\log\log n).
+\end{equation}
+This threshold allows a direct comparison of scales with earlier
+read-once bounds (Section~5). We make no claim of optimality for the
+lower endpoint of the interval.
+The conclusion concerns the logarithm of size. It allows substantial
+savings in the number of vertices. The large cutoff in the finite
+bound simplifies the accounting and has no practical significance.
+
+\paragraph{How the models are related.}
+A binary program with $W$ vertices gives a DNNF with at most $5W$
+vertices. Retain exits as constants and guesses as ORs. Replace a
+query of bit $j$ with successor functions $f_1,f_0$ by
+\[
+             (x_j\wedge f_1)\vee(\neg x_j\wedge f_0).
+\]
+The two literals, two ANDs and one OR cost at most five vertices.
+Process each vertex once, retaining sharing. By induction the new
+support is the old support, so freshness makes both ANDs decomposable.
+Thus $W_{\rm D}\le5W_{\rm P}$. The DNNF lower bound alone transfers
+with an additive $\log 5$ loss in the logarithm, and the program
+upper bound transfers in the other direction. The two conclusions
+are closely related. Our proof treats the two rule sets directly,
+so the finite bounds need no simulation loss.
+
+The lower bound has two parts. First we bound the number of collisions
+when pieces of accepted tables are recombined at a vertex. The
+partition can depend on the vertex. Second we construct enough small
+circuits whose tables are separated for this argument. The second step
+has to pay for computing the separating features out of exactly $n$
+address bits. We give both arguments before discussing earlier work.
+
+\section{Counting across different partitions}
+Identify a word $x$ on $D$ positions with the unit vector
+$\sigma_x=((-1)^{x_i}/\sqrt D)_i$. Write
+$\rho(x,y)=\ip{\sigma_x}{\sigma_y}$. A set $X$ is separated if
+$|\rho(x,y)|\le 1/64$ for distinct members. For a set $S$ of positions
+let $[x,y]_S$ copy $x$ on $S$ and $y$ elsewhere. Call $S$ balanced
+when both sides have at least $D/4$ positions. A rectangle on this
+cut is a product of sets of restrictions on its two sides.
+
+\begin{lemma}\label{charge}
+Let $X\subseteq A\subseteq\{0,1\}^D$ with $X$ separated.
+Assign each member of $X$ to one of $w\ge1$ classes, with a balanced
+set $S_j$ per class. Suppose $[x,y]_{S_j}\in A$ whenever $x,y$
+belong to class $j$. Then
+\[
+                      |X|^2\le 882\,w\,|A|.
+\]
+In particular the conclusion holds if $w$ balanced rectangles
+contained in $A$ cover $X$, even if they overlap.
+\end{lemma}
+\begin{proof}
+For any vector $v$ of norm at most one, at most 21 members $x\in X$
+have $\ip{\sigma_x}{v}\ge1/4$. Indeed, for a list of $L$ such members,
+Cauchy--Schwarz and separation give
+\[
+ (L/4)^2\le\Big\|\sum_x\sigma_x\Big\|^2
+ \le L+L(L-1)/64\le L+L^2/64.
+\]
+Thus $L\le64/3$ if positive.
+
+Fix an image $z=[x,y]_{S_j}$ of an ordered pair from the same class.
+At every position the two contributions to the sum of correlations
+give the identity
+\[
+ \rho(z,x)+\rho(z,y)=1+\rho(x,y)\ge63/64.
+\]
+This also holds on the diagonal. At least one source is on the list
+for $\sigma_z$. Choose its role in the ordered pair and its identity.
+This identifies $j$ because the assignment was fixed once for all
+sources. The other source agrees with $z$ on a now known side of size
+at least $D/4$. Zeroing $\sigma_z$ outside that side gives a vector of
+norm at most one whose inner product with this source is at least
+$1/4$. There are at most 21 choices again. Hence at most
+$2\cdot21^2=882$ pairs give $z$ across \emph{all} classes.
+If the class sizes are $a_j$, then
+$|X|^2\le w\sum_j a_j^2\le882w|A|$. For a cover, assign each source
+to any one containing rectangle.
+\end{proof}
+
+Bounding $a_j^2$ by $882|A|$ separately would give only
+$w\ge |X|/\sqrt{882|A|}$. When $\log|X|\sim\log|A|$, that estimate
+loses half the desired exponent. The fixed assignment is what removes
+the extra factor of $w$ in the collision count.
+
+\begin{lemma}\label{descent}
+Suppose $D\ge8$ and $|A|\le2^{\floor{D/4}}$. A graph of either kind
+recognizing $A$ induces an assignment as in Lemma~\ref{charge} for
+every $X\subseteq A$, using at most its number of vertices as classes.
+\end{lemma}
+\begin{proof}
+Any restriction forcing acceptance fixes at least $3D/4$ bits,
+by counting its completions. The value at a vertex depends only on its
+support, by induction from the leaves.
+
+Fix $x\in A$. Start at the root and maintain a vertex true on $x$
+such that any word agreeing with $x$ outside its support and true
+there is accepted. The root support has size at least $3D/4$ since
+fixing it forces acceptance. While the current support has size
+greater than $3D/4$, proceed as follows.
+At an AND follow a child of larger support (either in a tie).
+Its size exceeds $3D/8$, and disjointness keeps the other child true
+under changes inside the chosen support. At an OR or guess follow
+a true child. At a query follow the indicated child. Freshness keeps
+the query outcome fixed under changes inside the child support.
+These rules preserve the invariant because child supports lie in
+the parent support.
+
+In the OR, guess and query cases, fixing the exterior of the parent,
+the child support and, if present, the queried bit to their values in
+$x$ forces acceptance. Thus the child support has size at least
+$D/2-1\ge D/4$. A leaf cannot have support greater than $3D/4$.
+Acyclicity therefore gives a balanced stopping vertex. Assign $x$
+to that vertex. For two words assigned there the hybrid is true at
+the vertex by locality for the first word, and accepted by the
+invariant for the second.
+\end{proof}
+
+\section{Many separated tables of small circuits}
+We work over $\F_2$. A random bit vector has bias at most $\delta$
+if every nonzero linear form $a$ on it satisfies
+$|\E(-1)^{a(x)}|\le\delta$. All randomness below comes from choosing
+an address uniformly. The circuits themselves are deterministic.
+
+\subsection{Short seeds with a gate bound}
+For positive $k$ put
+\[
+ b(k)=\ceil{\log k}+9,\qquad c(k)=b(b(k)),\qquad R(k)=b(k)+2c(k).
+\]
+For $b=b(k)$ and $c=c(k)$ define
+\[
+ F(k,b)=k(2b^3+2b),\qquad P(k)=F(b,c)+F(k,b).
+\]
+\begin{lemma}\label{seed}
+From $R(k)$ independent uniform bits one can compute $k$ bits of
+bias at most $1/256$ with at most $P(k)$ gates.
+\end{lemma}
+\begin{proof}
+We iterate the finite-field powering construction of
+Alon, Goldreich, H{\aa}stad and Peralta~\cite[Section 5]{ag}. Fix
+binary linear coordinates $e$ on $\F_{2^b}$. Given a uniform field
+element $z$ and an independent $b$-bit vector $U$ of bias at most
+$\delta$, output the bits
+\[
+                   e(z^i)\cdot U,\qquad 0\le i<k.
+\]
+Here $z^0=1$ also for $z=0$. A nonempty sum of outputs has coefficient
+vector $e(f(z))$ against $U$, where $f$ is a nonzero polynomial of
+degree less than $k$ with binary coefficients. At most $k$ values of
+$z$ are exceptional. Conditioning on $z$ bounds the absolute bias
+by $\delta+k/2^b\le\delta+1/512$.
+
+First use this construction to make $b$ bits from a uniform element
+of $\F_{2^c}$ and an independent uniform $c$-bit vector. A uniform
+vector has zero bias by flipping a coordinate with nonzero coefficient.
+Use the resulting bits as $U$ in the displayed construction, reserving
+$b$ fresh bits for $z$. The two errors sum to at most $1/256$.
+
+In a fixed binary basis each coordinate of a field product is a sum
+of at most $b^2$ products of pairs of bits. The structure constants
+are fixed by the basis. Starting at zero, each included pair costs
+one AND and one XOR. Thus $2b^3$ gates suffice for a multiplication.
+Keep successive powers and spend at most $2b$ more gates on each
+inner product. Charging even the initial power a multiplication
+gives $F(k,b)$, and the preceding stage costs $F(b,c)$.
+\end{proof}
+
+\subsection{Packing matrices and implementing the forms}
+\begin{lemma}\label{code}
+Let $m,q,g$ be positive integers and $\ell=qg$. Suppose
+\begin{align}
+ R(m)+R(\ell)&\le n,\label{bits}\\
+ P(m)+P(\ell)+q2^g g+mq+2m&\le s.\label{gates}
+\end{align}
+There is a separated $X\subseteq Y$ with
+$\log |X|\ge m\ell-7m-128\ell$.
+\end{lemma}
+\begin{proof}
+Take a maximal family of binary $m\times\ell$ matrices such that
+each pairwise difference has at least 128 distinct rows. A matrix
+with fewer than 128 distinct rows can be encoded by a padded list of
+128 rows and $m$ seven-bit selectors. By maximality, every matrix
+differs from a family member by such a matrix. Thus the family has at
+least $2^{m\ell-128\ell-7m}$ members.
+
+Use disjoint address bits to form independent vectors $u,v$ of lengths
+$m,\ell$ by Lemma~\ref{seed}, ignoring any remaining bits. For each
+family member $B$ take the truth table of $u^{\mathsf T}Bv$. For a
+difference $M$ of two distinct members choose 128 distinct rows
+$a_i$. Let $H=\sum_{i=1}^{128}(-1)^{a_i\cdot v}$. Every off-diagonal
+term of $H^2$ has expectation at most $1/256$, since $a_i+a_j\ne0$.
+Consequently
+\[
+ \E H^2\le128+128^2/256=192,\qquad
+ \Pr[Mv=0]\le192/128^2=3/256.
+\]
+Indeed $H=128$ on the indicated event. Conditional on $v$ with
+$Mv\ne0$, the sign of $u^{\mathsf T}Mv$ has absolute mean at most
+$1/256$. Including the exceptional event gives absolute correlation
+at most $4/256=1/64$. In particular the tables are distinct.
+This argument needs distinct rows only, with no independence
+assumption on the rows.
+
+Finally split $v$ into $q$ groups of $g$ bits. Compute all $2^g$
+subset parities within each group separately, allowing $g$ gates
+per parity. For each row of $B$ take the indicated wire in each group
+and sum the $q$ selected bits using at most $q$ XORs. The choice is
+fixed wiring. The final dot product costs at most $2m$ more gates.
+Together with the two feature computations these are exactly the
+charges in~\eqref{gates}.
+\end{proof}
+
+\subsection{Fitting the address and gate budgets}
+Assume the finite hypotheses of Theorem~\ref{main}. Choose
+\[
+ q=h^5,\qquad g=h-10d,\qquad
+ m=\floor{\frac{s-\floor{s/h}}q},\qquad \ell=qg.
+\]
+The aim is to spend nearly all gates on the $mq$ row additions,
+each with $g$ bits of wiring choice. The smaller feature bank must
+also fit in the address space when $h$ approaches $n$.
+
+For $d\ge128$ we have
+\begin{equation}\label{growth}
+              2^{70}(6d+9)^2\le2^d\le 2h .
+\end{equation}
+The first inequality holds at 128 and its left side grows by a factor
+less than two per step. Hence $h\ge12d+32$ and
+$h^{12}\le 2^{12d}\le 2^{h-1}\le s$. In particular all dimensions
+are positive. Also $2^h(2^d)^4\le32sn^4\le32\cdot2^n$ since
+$h\le n$. Thus $h+4d\le n+5$.
+
+For the large bank, $mh^5\le s$ gives
+$2^{\ceil{\log m}}(2^d)^5\le64s$. It follows that
+$b(m)+5d\le h+15$, so $b(m)\le h$ and $c(m)\le d+9$.
+For the small bank, $\ell\le h^6$ gives $b(\ell)\le6d+9$.
+By~\eqref{growth},
+\[
+ 2^{2c(\ell)+50}\le (2b(\ell))^2\,2^{68}\le 2^d.
+\]
+Adding the four bounds gives
+$R(m)+R(\ell)\le h+4d-8\le n$, proving~\eqref{bits}.
+
+For either $k=m,\ell$, both field widths are at most $h$ and
+$kh^5\le s$ (use $\ell h^5\le h^{11}$). Hence
+$h^2P(k)\le4h^6+4kh^5\le8s$. Moreover
+\[
+ h^2q2^g g\le 2^g h^8\le2^{g+10d}=2^h\le2s,\qquad
+ 2mh^2\le2s.
+\]
+The integral cost beyond $mq$ is at most $20s/h^2\le s/h$,
+and therefore at most $\floor{s/h}$. This proves~\eqref{gates}.
+
+Rounding gives $s\le mq+s/h+q$. Multiplying by $g$ and using
+$g\le h$ and $qg\le h^6\le s$ gives $sg\le m\ell+2s$.
+Since $7m\le7s$ and $128\ell\le s$, Lemma~\ref{code} yields
+\begin{equation}\label{many}
+                    \log |X|\ge sh-(10d+10)s .
+\end{equation}
+
+\section{Counting descriptions and finishing the proof}
+We recall the diagram count used in~\cite{dense}. It matters that
+permutations of gate names save a factorial. An ordered list of gates
+counted without this saving would give the wrong leading constant.
+
+\begin{lemma}\label{count}
+For $s\ge3$ and $n\le 2s$ we have $\log |Y|\le(h+12)s$.
+For $s\ge n+2$ we have $\log |Y|\le(h+9)s$.
+\end{lemma}
+\begin{proof}
+Unfold each gate into a formal term, retaining its mask and ordered
+children. Keep one copy of each distinct gate term. This set is closed
+under taking gate subterms. Pad it to exactly $s$ terms by repeatedly
+applying a fixed binary gate to two copies of a term of maximum depth,
+starting from a constant if necessary. Keep the original output.
+Name the $s$ gate terms bijectively and record for each name its mask
+and two operands, together with one output wire for the diagram.
+The diagram recovers the term at every name by acyclic expansion.
+Thus all $s!$ namings give distinct records, and records for different
+tables are disjoint. Allowing even cyclic records in the upper count,
+with $t=n+s+2$, gives
+\[
+                 |Y|s!\le t(16t^2)^s .
+\]
+Since $s^s\le (s+1)\cdots(2s)=s!\binom{2s}{s}\le4^s s!$,
+we get $|Y|\le t(64t^2/s)^s$. If $n\le2s$ and $s\ge3$,
+then $t\le4s$, whence
+\[
+ |Y|\le4s(1024s)^s\le2^{(h+12)s}.
+\]
+Here $2s\le2^s$ by induction for $s\ge1$, so $4s\le2^{2s}$.
+If $s\ge n+2$, then $t\le2s$ instead, giving
+$|Y|\le2s(256s)^s\le2^{(h+9)s}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $K=|Y|$. Use $(k,c)=(12,15)$ throughout the full
+range and $(k,c)=(9,10)$ when $s\ge n+3$. In both cases
+\[
+       \log K\le(h+k)s,\qquad ks+n+3\le cs .
+\]
+Indeed $s\ge5$, so $n+3\le2s+3\le3s$ in the first case,
+and the count follows from Lemma~\ref{count}.
+Since $h\le n$ and $4(n+12)\le n^4$ for $n\ge10$, the cap gives
+$(h+k)s\le\floor{D/4}$.
+Apply Lemmas~\ref{charge} and~\ref{descent} with $A=Y$ and the family
+in~\eqref{many}. For either minimum,
+\[
+ \log W\ge 2\log |X|-\log K-\log 882
+          \ge sh-(20d+20+c)s,
+\]
+using $\log 882<10\le n$ and $ks+n+3\le cs$.
+
+For the other direction form a chain of $K$ binary ORs or guesses
+starting at false, with one equality test per table. In DNNF test
+equality by adjoining one fresh literal at a time by AND, starting
+at true. In a program, query in any fixed order, going to the shared
+false exit on a mismatch and to true after the last match. Either
+uses at most $2D+1$ vertices per table. This constructs valid graphs
+and ensures the minima exist. Hence
+\[
+ W\le K+1+K(2D+1)\le 2^{(h+k)s+n+3}\le 2^{sh+cs}.
+\]
+Rounding each logarithm changes it by at most one. It follows that
+$|\log W-s\log s|\le(20d+21+c)s$.
+
+For uniformity choose an integer $r>1/\varepsilon$ and put
+$T=\max(10,2^{2^{128+2r}})$. For $n\ge2(T+3)$ we have $s\ge T+3$,
+hence $d\ge128+2r$. Equation~\eqref{growth} gives
+\[
+ r(20d+36)+1\le 2r(20d+31)+1\le d(20d+31)+1\le h.
+\]
+Thus $r(20d+36)\le\log s$. This cutoff works for both models and
+all admissible caps.
+\end{proof}
+
+To see~\eqref{pred}, note that $n^5\le2^n$ for $n\ge32$.
+Indeed $32^5=2^{25}<2^{32}$ and $(1+1/n)^5\le(11/10)^5<2$ thereafter.
+Consequently $s=n-1$ satisfies both cap inequalities. The finite
+error is $O(n\log\log n)$ since $d=O(\log\log n)$, and
+$n\log n-(n-1)\log(n-1)=O(\log n)$ by the mean value theorem.
+
+\section{Relation to earlier bounds}
+\paragraph{MCSP and branching programs.}
+Cheraghchi, Hirahara, Myrisiotis and Yoshida~\cite{chmy} prove
+a $D^{1.5-o(1)}$ lower bound for general nondeterministic branching
+programs computing MCSP. Glinskih and Riazanov~\cite{gr} obtain
+superpolynomial lower bounds for read-once nondeterminism.
+At $n=6r$ and $s=n-1$, the total-table theorem in CSLib
+Frontier~\cite{cs} gives at least $r!/4$ contacts, or $r!/8$
+nodes with contacts in the querying model. Its documentation
+distinguishes two De Morgan costs. One charges AND, OR, NOT and
+constant gates~\cite{csbasic}. The other charges AND and OR alone.
+Neither makes an arbitrary binary mask a single gate.
+
+Since $\log(r!)=(n/6)\log n+O(n)$, the order $n\log n$ in the
+logarithm was already known at this very threshold. Equation~\eqref{pred}
+identifies coefficient one for the full binary basis and our all-node
+measure, at every sufficiently large arity. It comes from applying the
+count and construction at $n-1$ itself. Inclusion of accepted sets
+alone would not compare minimum recognition sizes. We claim no
+improvement of the factorial bound for the precise De Morgan
+predicates or for a measure that leaves guesses uncharged.
+
+The closest comparisons are Li's two preprints. For
+$s=\floor{2^{\mu n}}$ with fixed $0<\mu<1$, Li~\cite{li} obtains
+the leading term $s\log s$ for log middle width in strictly layered
+ordered models, including nondeterminism. A single order gives a
+common middle cut. Even a lower bound valid for every such order
+does not control covers mixing different cuts.
+For syntactic read-once nondeterminism, Li~\cite[Theorem 4.1]{transfer}
+gives the log size lower bound
+\[
+ \Omega_\mu\left(\min\left\{\frac{s}{n\log n\log\log n},
+                                  \frac{D^{1-\mu}}n\right\}\right).
+\]
+The limitation on the individual mixing estimate in
+\cite[Proposition 4.2, (47b)]{transfer} is particularly relevant.
+Lemma~\ref{charge} instead counts all pairs after assigning sources
+to classes. A rectangle of large individual mass need not invalidate
+this sum bound. The separated family also differs from the specific
+selector distribution examined in (47c) there.
+
+\paragraph{The free read-once question.}
+Li~\cite[Section 5, item 3]{transfer} asks whether the sharp ordered
+exponent holds for syntactic read-once nondeterminism without a
+common order at fixed exponential rates. Those rates eventually lie
+in our range. Two conventions matter. Li counts nodes in a DAG with
+literal-labelled or unlabelled edges and no binary branching bound.
+Li also measures the described function using binary AND and OR and
+unary NOT, charging all gates. The latter distinction is essential.
+
+For clarity, the node convention can be handled directly over our
+full binary basis. We give the argument on paper, following the cut
+in~\cite[proof of Theorem 4.1, (39)]{transfer}. Take a syntactic
+read-once edge program recognizing $Y$. Each accepting path fixes at
+least $3D/4$ bits by sparsity. For each accepted word select a witnessing
+path and mark the first vertex reached after exactly $D/2$ tests.
+At a marked vertex let $S$ be the union of the variables on all paths
+from the source to that vertex. No variable in $S$ occurs on any
+suffix from there to acceptance, since every prefix can be concatenated
+with every suffix in a DAG. The marking path gives $|S|\ge D/2$ and
+at least $D/4$ variables outside $S$. Two words marked there can
+therefore be combined by taking the first prefix and the second suffix.
+Lemma~\ref{charge} applies with at most one class per vertex.
+Conversely, binary guesses become unlabelled edges and queries give
+two literal-labelled edges. Thus the same asymptotic holds with this
+edge convention for our predicate, without paying for binarization.
+
+This answers the syntactic leading-constant question for the full
+binary basis. Li's exact basis remains outside the result. A constant
+factor in simulating XOR can change the leading term, and the grouped
+parity construction uses unit-cost XOR in the dominant $mq$ charge.
+We obtain neither a resolution for Li's AND, OR, NOT predicate nor
+the parity or semantic extensions raised there.
+
+\paragraph{Compilation and codes.}
+Multi-partition communication and lower bounds using codes go back
+to \v{D}uri\v{s} et al.~\cite{duris}. Bova et al.~\cite{bova}
+give the general connection from DNNF size to balanced rectangle
+covers. The direct descent here uses sparsity to handle both kinds
+of graphs with the same constants. De Colnet and Mengel~\cite{cm}
+study rectangle bounds for codes and approximate compilation.
+For MCSP the separated words form only a subset of the accepted
+language. Hybrids can leave this subset without witnessing an error.
+Lemma~\ref{charge} explicitly pays for every possible accepted image.
+Its list estimate is elementary. The useful combination is global
+counting with a family almost as large on a logarithmic scale as the
+whole accepted set. The powering generator and reuse of short parity
+tables are established techniques. For Lupanov's construction for
+linear maps see Boyar and Find~\cite[Theorem 2]{bf}. The construction here couples
+two stages of powering with row packing and budgets both the bits and
+the gates at the required precision.
+
+\paragraph{Other measures.}
+The author's treewidth results~\cite{tree} concern circuits with
+shared input vertices and include fixed-partition bounds. The rank
+results in~\cite{truth} concern tables described by read-once
+formulas. The fixed cuts in these arguments cannot be imposed on an adaptive program.
+The dense MCSP work~\cite{dense} supplies the underlying circuit
+model and counting machinery. Its randomized circuit bounds, the
+gap query bounds in~\cite{gap}, and recent unrestricted circuit
+bounds~\cite{koj,th} measure different resources. Theorem~\ref{main}
+gives no lower bound for unrestricted recognition circuits, semantic
+read-once programs or algorithms with error. It has no implication
+here for resolving P versus NP.
+
+\section{Formal verification}
+The companion package uses Lean 4.37.0-rc1 and a pinned Mathlib.
+In namespace \texttt{Research}, \texttt{B2.MCSP} is the existential
+gate-budget predicate. The graph record in \texttt{SupportDescent}
+contains levels, supports and truth predicates. For each vertex,
+\texttt{Step} supplies one local rule with equations for \emph{all}
+words and positions. Thus the witnesses can be chosen once per vertex.
+Levels decrease along every edge. Induction forces both recorded
+functions to be the ordinary support and evaluation of this graph.
+Conversely an ordinary finite acyclic graph supplies these data by
+height and evaluation. Unreachable vertices can be removed.
+\texttt{ExactReader.size} takes the minimum over finite vertex types,
+with \texttt{true} for DNNF and \texttt{false} for programs.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Proof component & Selected Lean modules under \texttt{Research.Circuits}\\
+\midrule
+Pair count & \texttt{HybridList}, \texttt{HybridCover}\\
+Graph reduction & \texttt{SupportDescent}, \texttt{AdaptiveBound}\\
+Feature distribution & \texttt{PowerFeatures}, \texttt{BilinearBias}, \texttt{FeatureCode}\\
+Physical realization & \texttt{FieldStore}, \texttt{FeatureInputs}, \texttt{GroupedForm}\\
+Packing and budgets & \texttt{RowPacking}, \texttt{PhysicalCode}, \texttt{ReaderScale}\\
+Upper bound and minima & \texttt{DiagramCount}, \texttt{ExplicitReader}, \texttt{MinimumReader}\\
+Final inequalities & \texttt{ExactReader}, \texttt{SharpReader}, \texttt{ReaderAsymptotic}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emergencystretch=4em
+\noindent
+In \texttt{SharpReader}, the theorem \texttt{sharpWide} uses
+$n\le2s$ and \texttt{sharp} preserves the smaller constants for
+$s\ge n+3$. In \texttt{ReaderAsymptotic}, the corresponding real
+bounds are \texttt{errorWide} and \texttt{error}. The theorem
+\texttt{uniform} gives the common cutoff, and \texttt{predecessor}
+specializes the relative error to $s=n-1$ without a cap hypothesis.
+The change of main term in~\eqref{pred}, the program simulation and
+the edge-labelled comparison are paper arguments.
+No code or rectangle-cover hypothesis remains in the main results.
+The package includes replay instructions, source hashes, named axiom
+reports and a traversal of dependencies from all project declarations.
+The traversal reports only propositional extensionality, classical
+choice and quotient soundness. Replay trusts the toolchain and compiled
+external dependencies.
+
+\paragraph{Disclosure.}
+The expanded range incorporates a separately supplied Lean proof
+of the linear-threshold extension. OpenAI Codex assisted with proof
+development, integration of the supplement, Lean formalization,
+literature searches, verification and drafting. Machine checking
+covers the formal statements. Model interpretation, attribution and
+priority remain matters for human review.
+\begingroup\small
+\input{references.tex}
+\endgroup
+\end{document}

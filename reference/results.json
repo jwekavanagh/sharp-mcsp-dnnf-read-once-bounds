@@ -1,0 +1,190 @@
+{
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "project_sources": 23,
+  "project_declarations": 621,
+  "reachable_constants": 30170,
+  "printed_axiom_reports": 127,
+  "imported_environment_modules": 4280,
+  "closure_sha256": "85288166b988eceb845e01ea6adce4f0acfcd64bac971d5f462b87762efc0ff9",
+  "external_dependencies": "Pinned Git checkouts and pre-existing Mathlib object cache. The project modules were built in a new empty tree on Windows x64.",
+  "runs": [
+    {
+      "name": "replay1",
+      "guards": {
+        "row-packing": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 6.47,
+          "peak_job_commit_gib": 2.534,
+          "minimum_available_gib": 4.336
+        },
+        "bilinear-bias": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 5.62,
+          "peak_job_commit_gib": 2.585,
+          "minimum_available_gib": 4.298
+        },
+        "power-features": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 6.63,
+          "peak_job_commit_gib": 2.829,
+          "minimum_available_gib": 4.074
+        },
+        "crossing-count": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 4.62,
+          "peak_job_commit_gib": 2.393,
+          "minimum_available_gib": 4.514
+        },
+        "hybrid-list": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 5.44,
+          "peak_job_commit_gib": 2.429,
+          "minimum_available_gib": 4.465
+        },
+        "feature-code": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 4.82,
+          "peak_job_commit_gib": 2.569,
+          "minimum_available_gib": 4.314
+        },
+        "circuits": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 2.04,
+          "peak_job_commit_gib": 0.473,
+          "minimum_available_gib": 6.397
+        },
+        "lookup-bank": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 5.82,
+          "peak_job_commit_gib": 2.386,
+          "minimum_available_gib": 4.466
+        },
+        "bit-store": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 5.23,
+          "peak_job_commit_gib": 2.531,
+          "minimum_available_gib": 4.296
+        },
+        "field-store": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 6.42,
+          "peak_job_commit_gib": 2.691,
+          "minimum_available_gib": 3.81
+        },
+        "grouped-form": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 5.85,
+          "peak_job_commit_gib": 2.53,
+          "minimum_available_gib": 4.19
+        },
+        "feature-inputs": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 6.83,
+          "peak_job_commit_gib": 3.219,
+          "minimum_available_gib": 3.627
+        },
+        "physical-code": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 5.83,
+          "peak_job_commit_gib": 3.215,
+          "minimum_available_gib": 3.642
+        },
+        "reader-scale": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 9.64,
+          "peak_job_commit_gib": 3.249,
+          "minimum_available_gib": 3.498
+        },
+        "hybrid-cover": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 5.23,
+          "peak_job_commit_gib": 2.431,
+          "minimum_available_gib": 4.356
+        },
+        "support-descent": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 1.68,
+          "peak_job_commit_gib": 0.476,
+          "minimum_available_gib": 6.326
+        },
+        "adaptive-bound": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 5.42,
+          "peak_job_commit_gib": 2.431,
+          "minimum_available_gib": 4.299
+        },
+        "explicit-reader": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 1.81,
+          "peak_job_commit_gib": 0.472,
+          "minimum_available_gib": 6.323
+        },
+        "minimum-reader": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 4.82,
+          "peak_job_commit_gib": 2.428,
+          "minimum_available_gib": 4.327
+        },
+        "diagram-count": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 6.23,
+          "peak_job_commit_gib": 2.395,
+          "minimum_available_gib": 4.392
+        },
+        "exact-reader": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 6.83,
+          "peak_job_commit_gib": 2.452,
+          "minimum_available_gib": 4.324
+        },
+        "sharp-reader": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 6.63,
+          "peak_job_commit_gib": 3.233,
+          "minimum_available_gib": 3.553
+        },
+        "reader-asymptotic": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 7.83,
+          "peak_job_commit_gib": 3.518,
+          "minimum_available_gib": 3.273
+        },
+        "closure": {
+          "exit_code": 0,
+          "stop_reason": null,
+          "elapsed_seconds": 8.67,
+          "peak_job_commit_gib": 3.506,
+          "minimum_available_gib": 3.255
+        }
+      },
+      "seconds": 136.41
+    }
+  ]
+}
